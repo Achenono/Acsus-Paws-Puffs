@@ -14,6 +14,7 @@
       <div id="pp-diary-storage-banner" class="pp-root pp-storage-banner" role="status" aria-live="polite"></div>
       <div id="pp-beautify-storage-banner" class="pp-root pp-storage-banner" role="status" aria-live="polite"></div>
       <div id="pp-font-storage-banner" class="pp-root pp-storage-banner" role="status" aria-live="polite"></div>
+      <div id="pp-arcade-storage-banner" class="pp-root pp-storage-banner" role="status" aria-live="polite"></div>
 
       <!-- 标签页导航 -->
       <div class="paws-tabs" role="tablist" aria-label="点心铺功能">
@@ -24,6 +25,7 @@
         <div class="paws-tab" id="pp-settings-tab-chat-tools" data-tab="chat-tools" role="tab" aria-controls="tab-chat-tools" aria-selected="false" tabindex="-1"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>聊天</span></div>
         <div class="paws-tab" id="pp-settings-tab-toolbox" data-tab="toolbox" role="tab" aria-controls="tab-toolbox" aria-selected="false" tabindex="-1"><i class="fa-solid fa-toolbox" aria-hidden="true"></i><span>工具</span></div>
         <div class="paws-tab" id="pp-settings-tab-beautify" data-tab="beautify" role="tab" aria-controls="tab-beautify" aria-selected="false" tabindex="-1"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>美化</span></div>
+        <div class="paws-tab" id="pp-settings-tab-arcade" data-tab="arcade" role="tab" aria-controls="tab-arcade" aria-selected="false" tabindex="-1"><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>游戏</span></div>
         <div class="paws-tab" id="pp-settings-tab-about" data-tab="about" role="tab" aria-controls="tab-about" aria-selected="false" tabindex="-1"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>关于</span></div>
       </div>
 
@@ -377,6 +379,7 @@
                     </div>
                     <button type="button" class="pp-ctl-btn" id="floating-btn-reset-position" title="按钮跑到屏幕外时点这里"><i class="fa-solid fa-location-crosshairs"></i><span>复位</span></button>
                   </div>
+                  <div class="pp-fcard-row pp-fb-dress-row" id="pp-fb-holiday-dress-row" hidden></div>
                 </div>
               </div>
             </section>
@@ -629,6 +632,43 @@
         </div>
       </div>
 
+      <div class="paws-tab-content" id="tab-arcade" role="tabpanel" aria-labelledby="pp-settings-tab-arcade">
+        <div class="pp-root pp-tabframe">
+          <div class="pp-panel">
+            <div class="pp-stack">
+              <div class="pp-toolgrid">
+                <section class="pp-fcard" aria-labelledby="pp-arcade-qix-title" data-arcade-game="qix">
+                  <header class="pp-fcard-head">
+                    <span class="pp-fcard-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+                    <div class="pp-fcard-titles">
+                      <h4 class="pp-fcard-title" id="pp-arcade-qix-title">圈地抓怪</h4>
+                      <p class="pp-fcard-sub">画线圈住贪吃小点心，一刀刀揭开底下藏着的绘本插画</p>
+                    </div>
+                    <button type="button" class="pp-ctl-iconbtn pp-help" data-help="arcade-qix" aria-label="圈地抓怪说明" data-tool-help=""><i class="fa-solid fa-circle-question" aria-hidden="true"></i></button>
+                    <input type="checkbox" class="pp-ctl-switch" role="switch" aria-labelledby="pp-arcade-qix-title" id="pp-arcade-qix-enabled" data-tool-toggle="">
+                  </header>
+                  <div class="pp-fcard-fold">
+                    <div class="pp-fcard-body">
+                      <button type="button" class="pp-ctl-btn" data-tool-open="" hidden=""><i class="fa-solid fa-play" aria-hidden="true"></i><span>开始游戏</span></button>
+                      <label class="pp-ctl-chip" data-arcade-pin-wrap="" hidden=""><input type="checkbox" id="pp-arcade-qix-pin" data-arcade-pin="qix"><span>加入聊天悬浮菜单</span></label>
+                    </div>
+                  </div>
+                  <span class="pp-sr-only" id="pp-arcade-qix-status" data-tool-status="" role="status"></span>
+                </section>
+              </div>
+
+              <div class="pp-soon-row" aria-label="开发中的游戏">
+                <span class="pp-row-hint">开发中</span>
+                <span class="pp-status-pill is-soon"><i class="fa-solid fa-egg" aria-hidden="true"></i>口袋点心蛋</span>
+                <span class="pp-status-pill is-soon"><i class="fa-solid fa-diamond" aria-hidden="true"></i>甜点纸牌</span>
+                <span class="pp-status-pill is-soon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>糖霜消消乐</span>
+              </div>
+              <p class="pp-foot-note"><i class="fa-solid fa-info-circle" aria-hidden="true"></i> 等回复无聊时随时来玩一局，AI 写好回复后会在顶上轻声提醒你。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="paws-tab-content" id="tab-about" role="tabpanel" aria-labelledby="pp-settings-tab-about">
         <div class="pp-root pp-tabframe">
           <!-- original intro bar, kept above the accordion like before -->
@@ -649,6 +689,7 @@
                     <label class="pp-ctl-chip tab-visibility-item"><input type="checkbox" data-tab="chat-tools" checked><span>聊天</span></label>
                     <label class="pp-ctl-chip tab-visibility-item"><input type="checkbox" data-tab="toolbox" checked><span>工具</span></label>
                     <label class="pp-ctl-chip tab-visibility-item"><input type="checkbox" data-tab="beautify" checked><span>美化</span></label>
+                    <label class="pp-ctl-chip tab-visibility-item"><input type="checkbox" data-tab="arcade" checked><span>游戏</span></label>
                     <button type="button" class="pp-ctl-chip" aria-pressed="true" disabled><span>关于</span></button>
                   </div>
                   <p class="pp-row-hint">「关于」不能隐藏。</p>
